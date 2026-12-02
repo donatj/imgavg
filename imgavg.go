@@ -100,9 +100,7 @@ func main() {
 
 	var wg sync.WaitGroup
 	for i := 0; i < runtime.NumCPU()*2; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			for fname := range files {
 				file, err := os.Open(fname)
 				if err != nil {
@@ -115,7 +113,7 @@ func main() {
 				}
 				images <- m
 			}
-		}()
+		})
 	}
 
 	for _, fname := range fileList {
