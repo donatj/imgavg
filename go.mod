@@ -1,8 +1,6 @@
 module github.com/donatj/imgavg
 
-go 1.23.0
-
-toolchain go1.24.5
+go 1.27
 
 require github.com/schollz/progressbar/v3 v3.18.0
 
